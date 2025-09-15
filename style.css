@@ -1,0 +1,140 @@
+/* ================== VARIABLES ================== */
+:root {
+  --primary-bg: linear-gradient(135deg, red, orange, yellow, green, blue, indigo, violet); /* พื้นหลังรุ้ง */
+  --secondary-bg: linear-gradient(225deg, violet, indigo, blue, green, yellow, orange, red); /* ไล่สีตรงข้าม */
+  --header-bg: rgba(255,255,255,0.9); /* กึ่งโปร่งแสง */
+  --footer-bg: rgba(50,0,80,0.9); /* ม่วงเข้มแบบแสงนวล */
+  --text-color: #fff; /* ตัวอักษรขาวเพื่อเด่นบนสีรุ้ง */
+  --text-muted: #f0f0f0; /* ตัวอักษรรองอ่อน */
+  --section-border: rgba(255,255,255,0.4); /* เส้นคั่นโปร่งแสง */
+}
+
+/* ================== RESET ================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--primary-bg);
+  background-size: 400% 400%;
+  animation: rainbowBG 15s ease infinite; /* ไล่สีแบบเคลื่อนไหว */
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* ================== HEADER ================== */
+header {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: var(--header-bg);
+  box-shadow: 0 0 20px rgba(255,255,255,0.5);
+  backdrop-filter: blur(10px); /* ทำให้ header โปร่งแสงมีแสงนวล */
+}
+
+header img {
+  width: 120px;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+header img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+header h1 {
+  font-family: "Brush Script MT", cursive;
+  font-size: 2.5rem;
+  color: var(--text-color);
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.3); /* ตัวอักษรมีแสงเงา */
+}
+
+/* ================== SECTIONS ================== */
+section {
+  padding: 3rem 5%;
+  border-bottom: 3px solid var(--section-border);
+  background: rgba(255,255,255,0.1); /* โปร่งแสงเพื่อเห็นสีพื้นหลังรุ้ง */
+  backdrop-filter: blur(5px);
+}
+
+section:nth-child(even) {
+  background: rgba(255,255,255,0.15);
+}
+
+section h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+section p {
+  margin-bottom: 2rem;
+  color: var(--text-muted);
+}
+
+/* ================== GALLERY ================== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: rgba(255,255,255,0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 30px rgba(255,255,255,0.6);
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.card .info {
+  padding: 1rem;
+}
+
+.card .info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+}
+
+.card .info small {
+  color: var(--text-muted);
+}
+
+/* ================== FOOTER ================== */
+footer {
+  text-align: center;
+  padding: 2rem;
+  background: var(--footer-bg);
+  color: white;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+/* ================== ANIMATION ================== */
+@keyframes rainbowBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
